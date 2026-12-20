@@ -121,7 +121,10 @@ services:
       - temporal-postgres-data:/var/lib/postgresql/data
 
   temporal:
-    image: temporalio/auto-setup:1.28.1
+    build:
+      context: .
+      dockerfile: Dockerfile.temporal
+    image: cloudshift/postiz-temporal:1.28.1
     restart: unless-stopped
     depends_on:
       temporal-postgresql:
@@ -154,8 +157,6 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
-    volumes:
-      - ./dynamicconfig:/etc/temporal/config/dynamicconfig
     expose:
       - "7233"
 
