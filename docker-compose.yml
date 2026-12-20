@@ -109,6 +109,7 @@ services:
     environment:
       POSTGRES_USER: temporal
       POSTGRES_PASSWORD: ${TEMPORAL_POSTGRES_PASSWORD}
+      POSTGRES_DB: temporal
     expose:
       - "5432"
     healthcheck:
