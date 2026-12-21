@@ -1,0 +1,4 @@
+FROM ghcr.io/gitroomhq/postiz-app:v2.30.0
+COPY patches/apply-instagram-unified-login.js /tmp/apply-instagram-unified-login.js
+RUN node /tmp/apply-instagram-unified-login.js \
+  && rm /tmp/apply-instagram-unified-login.js
